@@ -1,5 +1,5 @@
 /* Aura Studio service worker — relative cache for Pages subpaths */
-const CACHE = "aura-studio-v3";
+const CACHE = "aura-studio-v4";
 const ASSETS = [
   "./",
   "./index.html",

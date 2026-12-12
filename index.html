@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Aura Studio" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#121316" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -16,26 +16,28 @@
 <style>
 
 :root {
-  --bg: #121316;
-  --card: #1C1E24;
-  --border: #2E323B;
-  --text: #E8EAED;
-  --muted: #8B909A;
-  --amber: #FF9F1C;
-  --mint: #2EC4B6;
-  --danger: #FF5A5A;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --border: #222222;
+  --text: #111111;
+  --muted: #333333;
+  --amber: #9a3412;
+  --mint: #0f766e;
+  --danger: #b91c1c;
+  --panel: #f3f4f6;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-  color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
   min-height: 100%;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
@@ -55,11 +57,11 @@ header.top {
   margin-bottom: 14px; flex-wrap: wrap;
 }
 header.top h1 {
-  margin: 0; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase;
-  font-weight: 650;
+  margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; text-transform: none;
+  font-weight: 700;
 }
 header.top .tag {
-  color: var(--muted); font-size: 0.75rem; letter-spacing: 0.04em;
+  color: var(--muted); font-size: 0.875rem; letter-spacing: 0.02em;
 }
 .layout {
   display: grid;
@@ -78,14 +80,14 @@ header.top .tag {
 }
 .card h2 {
   margin: 0 0 10px;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text);
+  font-weight: 700;
 }
 #dropzone {
-  border: 1px dashed #3A404C;
+  border: 1px dashed #555555;
   border-radius: 8px;
   padding: 18px 14px;
   text-align: center;
@@ -96,7 +98,7 @@ header.top .tag {
 }
 #dropzone.drag, #dropzone:hover {
   border-color: var(--mint);
-  background: rgba(46,196,182,0.06);
+  background: rgba(15,118,110,0.08);
 }
 #dropzone strong { color: var(--text); display: block; margin-bottom: 4px; }
 #file { display: none; }
@@ -105,7 +107,7 @@ header.top .tag {
   height: 120px;
   display: block;
   border-radius: 8px;
-  background: #0E1014;
+  background: var(--panel);
   border: 1px solid var(--border);
   cursor: ew-resize;
   touch-action: manipulation;
@@ -116,20 +118,21 @@ header.top .tag {
 .btn {
   appearance: none;
   border: 1px solid var(--border);
-  background: #17191F;
+  background: #f5f5f5;
   color: var(--text);
   border-radius: 8px;
   padding: 10px 14px;
   cursor: pointer;
-  min-height: 42px;
+  min-height: 44px;
+  font-size: 1rem;
   transition: border-color .12s, background .12s, color .12s;
 }
-.btn:hover { border-color: #4A5160; }
+.btn:hover { border-color: #111111; background: #eeeeee; }
 .btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn.primary { border-color: #3A6B64; background: #152422; color: var(--mint); }
-.btn.amber { border-color: #7A5A22; background: #241C10; color: var(--amber); }
-.btn.active { border-color: var(--amber); color: var(--amber); background: #2A2112; }
+.btn:disabled { opacity: 1; color: #333333; border-color: #666666; background: #f3f4f6; cursor: not-allowed; }
+.btn.primary { border-color: var(--mint); background: #ecfdf5; color: var(--mint); font-weight: 650; }
+.btn.amber { border-color: var(--amber); background: #fff7ed; color: var(--amber); font-weight: 650; }
+.btn.active { border-color: var(--amber); color: var(--amber); background: #ffedd5; }
 .btn.bypass {
   flex: 1 1 100%;
   font-weight: 650;
@@ -137,7 +140,7 @@ header.top .tag {
   min-height: 48px;
 }
 .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.preset.active { border-color: var(--mint); color: var(--mint); background: #152422; }
+.preset.active { border-color: var(--mint); color: var(--mint); background: #ecfdf5; }
 .fader {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -146,14 +149,16 @@ header.top .tag {
   margin: 12px 0;
 }
 .fader label {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text);
+  font-weight: 600;
 }
 .fader .val {
   color: var(--amber);
-  font-size: 0.78rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
 }
 .fader input[type=range] {
   grid-column: 1 / -1;
@@ -162,34 +167,36 @@ header.top .tag {
   height: 28px;
 }
 .meter {
-  height: 8px; background: #0E1014; border-radius: 99px; overflow: hidden;
+  height: 8px; background: var(--panel); border-radius: 99px; overflow: hidden;
   border: 1px solid var(--border); margin-top: 8px;
 }
 #meterFill { height: 100%; width: 0%; background: var(--mint); transition: width .05s linear; }
 #status {
   margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--text);
+  font-size: 0.9375rem;
   word-break: break-word;
 }
 #downloadLink {
   display: inline-block;
   margin-top: 8px;
   color: var(--mint);
-  font-size: 0.85rem;
+  font-size: 1rem;
+  font-weight: 650;
 }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 @media (max-width: 899px) {
-  .btn.bypass { font-size: 0.85rem; }
+  .btn.bypass { font-size: 0.9375rem; }
 }
 
 /* ---- top navigation ---- */
 .modnav {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 12px;
   max-width: 100%;
-  overflow-x: auto;
+  overflow-x: visible;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -199,31 +206,32 @@ header.top .tag {
   flex: 0 0 auto;
   border: 1px solid var(--border);
   background: var(--card);
-  color: var(--muted);
+  color: var(--text);
   border-radius: 10px;
   padding: 12px 14px;
   min-height: 48px;
   cursor: pointer;
   text-align: center;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 650;
   white-space: nowrap;
 }
-.tab:hover { border-color: #4A5160; color: var(--text); }
+.tab:hover { border-color: #111111; color: var(--text); }
 .tab:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 .tab.active {
   border-color: var(--mint);
   color: var(--mint);
-  background: #152422;
+  background: #ecfdf5;
 }
 .tab .led {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #3A404C;
+  background: #9ca3af;
   margin-right: 8px;
   vertical-align: 1px;
 }
@@ -232,7 +240,7 @@ header.top .tag {
 
 /* ---- cloner rack ---- */
 .dropzone {
-  border: 1px dashed #3A404C;
+  border: 1px dashed #555555;
   border-radius: 8px;
   padding: 18px 14px;
   text-align: center;
@@ -243,7 +251,7 @@ header.top .tag {
 }
 .dropzone.drag, .dropzone:hover {
   border-color: var(--mint);
-  background: rgba(46,196,182,0.06);
+  background: rgba(15,118,110,0.08);
 }
 .dropzone strong { color: var(--text); display: block; margin-bottom: 4px; }
 .clip { display: none; }
@@ -252,7 +260,7 @@ header.top .tag {
   height: 120px;
   display: block;
   border-radius: 8px;
-  background: #0E1014;
+  background: var(--panel);
   border: 1px solid var(--border);
   cursor: ew-resize;
   touch-action: manipulation;
@@ -275,7 +283,7 @@ header.top .tag {
 }
 .progress {
   height: 8px;
-  background: #0E1014;
+  background: var(--panel);
   border-radius: 99px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -288,8 +296,8 @@ header.top .tag {
 }
 .progress-label {
   margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--text);
+  font-size: 0.875rem;
 }
 .fingerprint { margin-top: 12px; }
 .fp-grid {
@@ -299,25 +307,27 @@ header.top .tag {
   align-items: baseline;
 }
 .fp-grid .k {
-  color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  color: var(--text);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-weight: 600;
 }
 .fp-grid .v {
   color: var(--amber);
-  font-size: 0.82rem;
+  font-size: 0.9375rem;
   text-align: right;
+  font-weight: 650;
 }
 .fp-note {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.4;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .is-error { color: var(--danger) !important; }
 .textin {
-  background: #0E1014;
+  background: var(--panel);
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: 8px;
@@ -355,13 +365,13 @@ header.top .tag {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.82rem;
+  font-size: 0.9375rem;
 }
 .clone-item .btn { min-height: 40px; padding: 8px 10px; }
-.empty-note { color: var(--muted); font-size: 0.78rem; padding: 8px 0; }
+.empty-note { color: var(--text); font-size: 0.9375rem; padding: 8px 0; }
 .btn.block { width: 100%; flex: 1 1 100%; }
 @media (max-width: 720px) {
-  .tab { font-size: 0.68rem; padding: 12px 10px; }
+  .tab { font-size: 0.875rem; padding: 12px 10px; }
   .app { max-width: 100%; }
 }
 .readouts {
@@ -369,8 +379,8 @@ header.top .tag {
   flex-wrap: wrap;
   gap: 10px 16px;
   margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--text);
+  font-size: 0.9375rem;
 }
 .readouts b { color: var(--amber); font-weight: 600; }
 .check {
@@ -378,8 +388,8 @@ header.top .tag {
   align-items: center;
   gap: 8px;
   margin: 8px 0;
-  color: var(--muted);
-  font-size: 0.78rem;
+  color: var(--text);
+  font-size: 0.9375rem;
 }
 .radar {
   width: min(100%, 260px);
@@ -389,11 +399,27 @@ header.top .tag {
   margin: 8px auto;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #0E1014;
+  background: var(--panel);
   touch-action: none;
   cursor: grab;
 }
 .m-preset { text-align: left; }
+
+/* restyle zh extras */
+
+#cStatus, #mStatus, #dStatus, #sStatus {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  word-break: break-word;
+}
+.mono.tag, .tag.mono { color: var(--muted); font-size: 0.875rem; }
+.textin { background: #ffffff; }
+.m-preset.active, .btn.active[data-deck-mode], .btn.active[data-spatial-panel], .btn.active[data-vibe] {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: #ecfdf5;
+}
 
 </style>
 </head>
@@ -402,98 +428,98 @@ header.top .tag {
   <header class="top">
     <div>
       <h1 class="mono">Aura Studio</h1>
-      <div class="tag mono">Offline Workstation · Local</div>
+      <div class="tag mono">本地离线工作站</div>
     </div>
-    <div class="mono tag" id="led">REF CLONE</div>
+    <div class="mono tag" id="led">录音棚</div>
   </header>
 
-  <nav class="modnav" role="tablist" aria-label="Aura Studio modules">
+  <nav class="modnav" role="tablist" aria-label="Aura Studio 模块">
     <button class="tab active" id="tabStudio" type="button" role="tab" aria-selected="true" aria-controls="module-studio">
-      <span class="led" aria-hidden="true"></span>[ 01. Signature Studio ]
+      <span class="led" aria-hidden="true"></span>[ 01. 签名混响 ]
     </button>
     <button class="tab" id="tabCloner" type="button" role="tab" aria-selected="false" aria-controls="module-cloner">
-      <span class="led" aria-hidden="true"></span>[ 02. Reverb Cloner Lab ]
+      <span class="led" aria-hidden="true"></span>[ 02. 混响克隆 ]
     </button>
     <button class="tab" id="tabMaster" type="button" role="tab" aria-selected="false" aria-controls="module-master">
-      <span class="led" aria-hidden="true"></span>[ 03. Auto Master &amp; Clean ]
+      <span class="led" aria-hidden="true"></span>[ 03. 一键母带 ]
     </button>
     <button class="tab" id="tabDeck" type="button" role="tab" aria-selected="false" aria-controls="module-deck">
-      <span class="led" aria-hidden="true"></span>[ 04. Pitch, Speed &amp; Vocal Deck ]
+      <span class="led" aria-hidden="true"></span>[ 04. 变调变速 ]
     </button>
     <button class="tab" id="tabSpatial" type="button" role="tab" aria-selected="false" aria-controls="module-spatial">
-      <span class="led" aria-hidden="true"></span>[ 05. 8D Spatial &amp; Vibe Lab ]
+      <span class="led" aria-hidden="true"></span>[ 05. 8D 空间 ]
     </button>
   </nav>
 
   <div id="module-studio" class="module" role="tabpanel" aria-labelledby="tabStudio">
     <div class="layout">
-      <section class="card" aria-label="Input and transport">
-        <h2>Input</h2>
-        <div id="dropzone" role="button" tabindex="0" aria-label="Load audio or video file">
-          <strong>Drop audio / video</strong>
+      <section class="card" aria-label="导入与播放">
+        <h2>导入</h2>
+        <div id="dropzone" role="button" tabindex="0" aria-label="载入音频或视频">
+          <strong>拖入音频 / 视频</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="file" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
 
-        <h2 style="margin-top:14px">Waveform</h2>
-        <canvas id="wave" width="800" height="120" aria-label="Waveform"></canvas>
+        <h2 style="margin-top:14px">波形</h2>
+        <canvas id="wave" width="800" height="120" aria-label="波形"></canvas>
         <div class="transport">
-          <button class="btn primary" id="btnPlay" type="button" disabled>Play</button>
-          <button class="btn" id="btnLoop" type="button" aria-pressed="false">Loop</button>
-          <button class="btn bypass amber" id="btnBypass" type="button" aria-pressed="false">A/B BYPASS · WET</button>
+          <button class="btn primary" id="btnPlay" type="button" disabled>播放</button>
+          <button class="btn" id="btnLoop" type="button" aria-pressed="false">循环</button>
+          <button class="btn bypass amber" id="btnBypass" type="button" aria-pressed="false">A/B 旁通 · 效果开</button>
         </div>
         <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
-        <div id="status" class="mono">Ready</div>
+        <div id="status" class="mono">就绪</div>
         <a id="downloadLink" hidden href="#"></a>
       </section>
 
-      <section class="card" aria-label="Reverb controls">
-        <h2>Presets</h2>
+      <section class="card" aria-label="混响控制">
+        <h2>预设</h2>
         <div class="presets">
-          <button class="btn preset active" type="button" data-preset="reference">★ My Video Reference</button>
-          <button class="btn preset" type="button" data-preset="tightRoom">Tight Room</button>
-          <button class="btn preset" type="button" data-preset="lushHall">Lush Hall</button>
+          <button class="btn preset active" type="button" data-preset="reference">★ 我的视频参考</button>
+          <button class="btn preset" type="button" data-preset="tightRoom">小房间</button>
+          <button class="btn preset" type="button" data-preset="lushHall">大厅</button>
         </div>
         <div class="row-actions">
-          <button class="btn" id="btnReset" type="button">Reset to Reference</button>
-          <button class="btn primary" id="btnRender" type="button" disabled>Render &amp; Download Audio</button>
-          <button class="btn block" id="btnSendMaster" type="button" disabled>Send Processed Audio to -&gt; Module 03 Mastering</button>
+          <button class="btn" id="btnReset" type="button">恢复参考预设</button>
+          <button class="btn primary" id="btnRender" type="button" disabled>渲染并下载音频</button>
+          <button class="btn block" id="btnSendMaster" type="button" disabled>发送到 → 模块 03 母带</button>
         </div>
 
-        <h2 style="margin-top:16px">Faders</h2>
+        <h2 style="margin-top:16px">推子</h2>
 
         <div class="fader">
-          <label for="mix">Mix (Dry / Wet)</label>
+          <label for="mix">干湿比</label>
           <span class="val mono" id="mixVal">65%</span>
           <input id="mix" type="range" min="0" max="100" step="1" value="65" />
         </div>
         <div class="fader">
-          <label for="decay">Decay / Space Size</label>
+          <label for="decay">衰减 / 空间大小</label>
           <span class="val mono" id="decayVal">1.97 s</span>
           <input id="decay" type="range" min="0.3" max="6" step="0.01" value="1.973" />
         </div>
         <div class="fader">
-          <label for="preDelay">Pre-Delay</label>
+          <label for="preDelay">预延迟</label>
           <span class="val mono" id="preDelayVal">10 ms</span>
           <input id="preDelay" type="range" min="0" max="120" step="1" value="10" />
         </div>
         <div class="fader">
-          <label for="warmth">Warmth / Tone (High-Cut)</label>
+          <label for="warmth">温暖 / 音色（高切）</label>
           <span class="val mono" id="warmthVal">6.2 kHz</span>
           <input id="warmth" type="range" min="1000" max="16000" step="50" value="6200" />
         </div>
         <div class="fader">
-          <label for="lowCut">Low-Cut (Anti-Mud)</label>
+          <label for="lowCut">低切（去浑浊）</label>
           <span class="val mono" id="lowCutVal">200 Hz</span>
           <input id="lowCut" type="range" min="20" max="400" step="1" value="200" />
         </div>
         <div class="fader">
-          <label for="width">Stereo Width</label>
+          <label for="width">立体声宽度</label>
           <span class="val mono" id="widthVal">70%</span>
           <input id="width" type="range" min="0" max="150" step="1" value="70" />
         </div>
         <div class="fader">
-          <label for="gain">Output Gain</label>
+          <label for="gain">输出增益</label>
           <span class="val mono" id="gainVal">0.0 dB</span>
           <input id="gain" type="range" min="-12" max="12" step="0.1" value="0" />
         </div>
@@ -503,10 +529,10 @@ header.top .tag {
 
   <div id="module-cloner" class="module" role="tabpanel" aria-labelledby="tabCloner" hidden>
     <div class="cloner-layout">
-      <section class="card" aria-label="Step 1 reference">
-        <h2><span class="step-no">01</span>Drop Reference Track</h2>
-        <div id="cRefDrop" class="dropzone" role="button" tabindex="0" aria-label="Drop reference track">
-          <strong>Drop Reference Track</strong>
+      <section class="card" aria-label="步骤 1 参考曲">
+        <h2><span class="step-no">01</span>拖入参考曲</h2>
+        <div id="cRefDrop" class="dropzone" role="button" tabindex="0" aria-label="拖入参考曲">
+          <strong>拖入参考曲</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="cRefFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
@@ -514,87 +540,87 @@ header.top .tag {
         <div id="cProgressLabel" class="mono progress-label" hidden></div>
 
         <div id="cFingerprint" class="fingerprint" hidden>
-          <h2>Extracted Acoustic Fingerprint</h2>
+          <h2>提取的声学指纹</h2>
           <div class="fp-grid">
-            <span class="k">RT60 decay</span><span class="v mono" id="cFpRt60">—</span>
-            <span class="k">Pre-delay</span><span class="v mono" id="cFpPreDelay">—</span>
-            <span class="k">Room size</span><span class="v mono" id="cFpRoom">—</span>
-            <span class="k">High-cut warmth</span><span class="v mono" id="cFpWarmth">—</span>
-            <span class="k">Low-cut anti-mud</span><span class="v mono" id="cFpLowCut">—</span>
-            <span class="k">Stereo width</span><span class="v mono" id="cFpWidth">—</span>
-            <span class="k">Recommended wet</span><span class="v mono" id="cFpMix">—</span>
+            <span class="k">RT60 衰减</span><span class="v mono" id="cFpRt60">—</span>
+            <span class="k">预延迟</span><span class="v mono" id="cFpPreDelay">—</span>
+            <span class="k">房间大小</span><span class="v mono" id="cFpRoom">—</span>
+            <span class="k">高切温暖</span><span class="v mono" id="cFpWarmth">—</span>
+            <span class="k">低切去浑浊</span><span class="v mono" id="cFpLowCut">—</span>
+            <span class="k">立体声宽度</span><span class="v mono" id="cFpWidth">—</span>
+            <span class="k">建议湿声比例</span><span class="v mono" id="cFpMix">—</span>
           </div>
           <div class="mono fp-note" id="cFpBands"></div>
         </div>
 
         <div class="preset-row">
-          <input id="cPresetName" class="textin mono" type="text" maxlength="48" placeholder="Preset name" autocomplete="off" />
-          <button class="btn primary" id="cBtnSave" type="button" disabled>Save Cloned Preset</button>
+          <input id="cPresetName" class="textin mono" type="text" maxlength="48" placeholder="预设名称" autocomplete="off" />
+          <button class="btn primary" id="cBtnSave" type="button" disabled>保存克隆预设</button>
         </div>
-        <ul id="cPresetList" class="clone-list" aria-label="Saved cloned presets"></ul>
+        <ul id="cPresetList" class="clone-list" aria-label="已保存的克隆预设"></ul>
       </section>
 
-      <section class="card" aria-label="Step 2 target">
-        <h2><span class="step-no">02</span>Drop Target Audio to Process</h2>
-        <div id="cTargetDrop" class="dropzone" role="button" tabindex="0" aria-label="Drop target audio to process">
-          <strong>Drop Target Audio to Process</strong>
+      <section class="card" aria-label="步骤 2 目标音频">
+        <h2><span class="step-no">02</span>拖入要处理的音频</h2>
+        <div id="cTargetDrop" class="dropzone" role="button" tabindex="0" aria-label="拖入要处理的音频">
+          <strong>拖入要处理的音频</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="cTargetFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
 
-        <h2 style="margin-top:14px">Waveform</h2>
-        <canvas id="cWave" class="wave-canvas" width="800" height="120" aria-label="Target waveform"></canvas>
+        <h2 style="margin-top:14px">波形</h2>
+        <canvas id="cWave" class="wave-canvas" width="800" height="120" aria-label="目标波形"></canvas>
         <div class="transport">
-          <button class="btn primary" id="cBtnPlay" type="button" disabled>Play</button>
-          <button class="btn" id="cBtnLoop" type="button" aria-pressed="false">Loop</button>
-          <button class="btn" id="cBtnQuick" type="button" disabled>Quick Listen: Reference Track</button>
-          <button class="btn bypass amber" id="cBtnBypass" type="button" aria-pressed="false">A/B BYPASS (Dry vs. Cloned Reverb)</button>
+          <button class="btn primary" id="cBtnPlay" type="button" disabled>播放</button>
+          <button class="btn" id="cBtnLoop" type="button" aria-pressed="false">循环</button>
+          <button class="btn" id="cBtnQuick" type="button" disabled>试听参考曲</button>
+          <button class="btn bypass amber" id="cBtnBypass" type="button" aria-pressed="false">A/B 旁通（原声 vs 克隆混响）</button>
         </div>
         <div class="meter" aria-hidden="true"><div id="cMeterFill"></div></div>
-        <div id="cStatus" class="mono">Drop a reference track to extract its reverb.</div>
+        <div id="cStatus" class="mono">拖入参考曲，提取它的混响。</div>
         <a id="cDownload" hidden href="#"></a>
       </section>
 
-      <section class="card" aria-label="Step 3 fine tune">
-        <h2><span class="step-no">03</span>Fine-Tune &amp; Export</h2>
+      <section class="card" aria-label="步骤 3 微调导出">
+        <h2><span class="step-no">03</span>微调并导出</h2>
         <div class="row-actions">
-          <button class="btn" id="cBtnRematch" type="button" disabled>Re-Match Reference</button>
-          <button class="btn primary" id="cBtnRender" type="button" disabled>Render &amp; Export .WAV</button>
-          <button class="btn block" id="cBtnSend" type="button" disabled>Send Processed Audio to -&gt; Module 03 Mastering</button>
+          <button class="btn" id="cBtnRematch" type="button" disabled>重新匹配参考</button>
+          <button class="btn primary" id="cBtnRender" type="button" disabled>渲染并导出 .WAV</button>
+          <button class="btn block" id="cBtnSend" type="button" disabled>发送到 → 模块 03 母带</button>
         </div>
 
         <div class="fader">
-          <label for="cMix">Mix (Dry / Wet)</label>
+          <label for="cMix">干湿比</label>
           <span class="val mono" id="cMixVal">—</span>
           <input id="cMix" type="range" min="0" max="100" step="1" value="50" disabled />
         </div>
         <div class="fader">
-          <label for="cDecay">Decay / Space Size</label>
+          <label for="cDecay">衰减 / 空间大小</label>
           <span class="val mono" id="cDecayVal">—</span>
           <input id="cDecay" type="range" min="0.3" max="6" step="0.01" value="1.5" disabled />
         </div>
         <div class="fader">
-          <label for="cPreDelay">Pre-Delay</label>
+          <label for="cPreDelay">预延迟</label>
           <span class="val mono" id="cPreDelayVal">—</span>
           <input id="cPreDelay" type="range" min="0" max="120" step="1" value="20" disabled />
         </div>
         <div class="fader">
-          <label for="cWarmth">Warmth / Tone (High-Cut)</label>
+          <label for="cWarmth">温暖 / 音色（高切）</label>
           <span class="val mono" id="cWarmthVal">—</span>
           <input id="cWarmth" type="range" min="1000" max="16000" step="50" value="6000" disabled />
         </div>
         <div class="fader">
-          <label for="cLowCut">Low-Cut (Anti-Mud)</label>
+          <label for="cLowCut">低切（去浑浊）</label>
           <span class="val mono" id="cLowCutVal">—</span>
           <input id="cLowCut" type="range" min="20" max="400" step="1" value="120" disabled />
         </div>
         <div class="fader">
-          <label for="cWidth">Stereo Width</label>
+          <label for="cWidth">立体声宽度</label>
           <span class="val mono" id="cWidthVal">—</span>
           <input id="cWidth" type="range" min="0" max="150" step="1" value="70" disabled />
         </div>
         <div class="fader">
-          <label for="cGain">Output Gain</label>
+          <label for="cGain">输出增益</label>
           <span class="val mono" id="cGainVal">0.0 dB</span>
           <input id="cGain" type="range" min="-12" max="12" step="0.1" value="0" disabled />
         </div>
@@ -605,62 +631,62 @@ header.top .tag {
   <div id="module-master" class="module" role="tabpanel" aria-labelledby="tabMaster" hidden>
     <div class="cloner-layout">
       <section class="card">
-        <h2><span class="step-no">03</span>Auto Master &amp; Clean</h2>
+        <h2><span class="step-no">03</span>一键母带与清理</h2>
         <div id="mDrop" class="dropzone" role="button" tabindex="0">
-          <strong>Drop audio to master</strong>
+          <strong>拖入音频做母带</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="mFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
-        <canvas id="mWave" class="wave-canvas" width="800" height="120" aria-label="Master waveform"></canvas>
+        <canvas id="mWave" class="wave-canvas" width="800" height="120" aria-label="母带波形"></canvas>
         <div class="transport">
-          <button class="btn primary" id="mPlay" type="button" disabled>Play</button>
-          <button class="btn" id="mLoop" type="button">Loop</button>
-          <button class="btn bypass amber" id="mBypass" type="button" aria-pressed="false">A/B BYPASS (Level-Matched vs Boosted)</button>
+          <button class="btn primary" id="mPlay" type="button" disabled>播放</button>
+          <button class="btn" id="mLoop" type="button">循环</button>
+          <button class="btn bypass amber" id="mBypass" type="button" aria-pressed="false">A/B 旁通（电平匹配 vs 提升）</button>
         </div>
-        <div class="readouts mono" aria-label="Loudness meters">
+        <div class="readouts mono" aria-label="响度表">
           <span>LUFS <b id="mLufs">—</b></span>
-          <span>PEAK <b id="mPeak">—</b></span>
-          <span>GR <b id="mGr">0.0 dB</b></span>
+          <span>峰值 <b id="mPeak">—</b></span>
+          <span>增益衰减 <b id="mGr">0.0 dB</b></span>
         </div>
         <div class="meter" aria-hidden="true"><div id="mGrFill"></div></div>
-        <div id="mStatus" class="mono">Drop a track. Streaming target is -14 LUFS.</div>
+        <div id="mStatus" class="mono">拖入曲目。流媒体目标为 -14 LUFS。</div>
         <a id="mDownload" hidden href="#"></a>
       </section>
       <section class="card">
-        <h2>1-Click Loudness</h2>
+        <h2>一键响度</h2>
         <div class="presets">
-          <button class="btn m-preset active" type="button" data-master-preset="stream">Streaming Standard (-14 LUFS)</button>
-          <button class="btn m-preset" type="button" data-master-preset="vocal">Punchy Vocal / Podcast (-12 LUFS)</button>
-          <button class="btn m-preset" type="button" data-master-preset="gentle">Gentle Acoustic (-16 LUFS)</button>
+          <button class="btn m-preset active" type="button" data-master-preset="stream">流媒体标准（-14 LUFS）</button>
+          <button class="btn m-preset" type="button" data-master-preset="vocal">有力人声 / 播客（-12 LUFS）</button>
+          <button class="btn m-preset" type="button" data-master-preset="gentle">轻柔原声（-16 LUFS）</button>
         </div>
-        <div class="mono tag">Target <span id="mTarget">-14 LUFS</span></div>
-        <label class="check mono"><input id="mHum" type="checkbox" checked /> 80 Hz hum cut</label>
+        <div class="mono tag">目标 <span id="mTarget">-14 LUFS</span></div>
+        <label class="check mono"><input id="mHum" type="checkbox" checked /> 80 Hz 嗡声切除</label>
         <div class="fader">
-          <label for="mGate">Noise Floor / Hum Cut</label>
+          <label for="mGate">底噪 / 嗡声切除</label>
           <span class="val mono" id="mGateVal">25</span>
           <input id="mGate" type="range" min="0" max="100" step="1" value="25" />
         </div>
         <div class="fader">
-          <label for="mDeess">De-Esser (Tame Harsh "S")</label>
+          <label for="mDeess">去齿音（压住刺耳的「S」）</label>
           <span class="val mono" id="mDeessVal">30%</span>
           <input id="mDeess" type="range" min="0" max="100" step="1" value="30" />
         </div>
         <div class="fader">
-          <label for="mAir">Clarity &amp; Air (Exciter EQ)</label>
+          <label for="mAir">清晰与空气感（激励 EQ）</label>
           <span class="val mono" id="mAirVal">35%</span>
           <input id="mAir" type="range" min="0" max="100" step="1" value="35" />
         </div>
         <div class="fader">
-          <label for="mGlue">Glue Compressor</label>
+          <label for="mGlue">黏合压缩</label>
           <span class="val mono" id="mGlueVal">40%</span>
           <input id="mGlue" type="range" min="0" max="100" step="1" value="40" />
         </div>
         <div class="fader">
-          <label for="mDrive">Master Ceiling &amp; Loudness Boost</label>
+          <label for="mDrive">母带上限与响度提升</label>
           <span class="val mono" id="mDriveVal">+0.0 dB</span>
           <input id="mDrive" type="range" min="0" max="6" step="0.1" value="0" />
         </div>
-        <button class="btn primary block" id="mExport" type="button" disabled>Export Mastered .WAV</button>
+        <button class="btn primary block" id="mExport" type="button" disabled>导出母带 .WAV</button>
       </section>
     </div>
   </div>
@@ -668,48 +694,48 @@ header.top .tag {
   <div id="module-deck" class="module" role="tabpanel" aria-labelledby="tabDeck" hidden>
     <div class="cloner-layout">
       <section class="card">
-        <h2><span class="step-no">04</span>Pitch, Speed &amp; Vocal Deck</h2>
+        <h2><span class="step-no">04</span>变调、变速与人声台</h2>
         <div id="dDrop" class="dropzone" role="button" tabindex="0">
-          <strong>Drop a song or vocal</strong>
+          <strong>拖入歌曲或人声</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="dFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
-        <div class="mono tag">Auto BPM <b id="dBpm">— BPM</b></div>
-        <canvas id="dWave" class="wave-canvas" width="800" height="120" aria-label="Deck waveform"></canvas>
+        <div class="mono tag">自动 BPM <b id="dBpm">— BPM</b></div>
+        <canvas id="dWave" class="wave-canvas" width="800" height="120" aria-label="变调台波形"></canvas>
         <div class="transport">
-          <button class="btn primary" id="dPlay" type="button" disabled>Play</button>
-          <button class="btn" id="dLoop" type="button">Loop</button>
-          <button class="btn" id="dPointA" type="button">Point A</button>
-          <button class="btn" id="dPointB" type="button">Point B</button>
+          <button class="btn primary" id="dPlay" type="button" disabled>播放</button>
+          <button class="btn" id="dLoop" type="button">循环</button>
+          <button class="btn" id="dPointA" type="button">点 A</button>
+          <button class="btn" id="dPointB" type="button">点 B</button>
         </div>
-        <div id="dStatus" class="mono">Drop audio. Click the waveform to place A, then B.</div>
+        <div id="dStatus" class="mono">拖入音频。点击波形先设点 A，再设点 B。</div>
         <a id="dDownload" hidden href="#"></a>
       </section>
       <section class="card">
-        <h2>Key, Tempo, Center</h2>
+        <h2>调性、速度、中置</h2>
         <div class="fader">
-          <label for="dPitch">Key / Pitch Shifter</label>
+          <label for="dPitch">调性 / 变调</label>
           <span class="val mono" id="dPitchVal">+0.0 st</span>
           <input id="dPitch" type="range" min="-12" max="12" step="0.1" value="0" />
         </div>
         <div class="fader">
-          <label for="dTempo">Tempo / Speed</label>
+          <label for="dTempo">速度 / 变速</label>
           <span class="val mono" id="dTempoVal">1.00×</span>
           <input id="dTempo" type="range" min="0.5" max="1.5" step="0.01" value="1" />
         </div>
-        <h2>Center Vocal / Instrumental Isolator</h2>
+        <h2>中置人声 / 伴奏分离</h2>
         <div class="presets">
-          <button class="btn active" type="button" data-deck-mode="original">Original</button>
-          <button class="btn" type="button" data-deck-mode="karaoke">Karaoke / Remove Lead Vocal</button>
-          <button class="btn" type="button" data-deck-mode="center">Boost Center Vocal</button>
+          <button class="btn active" type="button" data-deck-mode="original">原版</button>
+          <button class="btn" type="button" data-deck-mode="karaoke">卡拉 OK / 去掉主唱</button>
+          <button class="btn" type="button" data-deck-mode="center">加强中置人声</button>
         </div>
         <div class="fader">
-          <label for="dBlend">Blend</label>
+          <label for="dBlend">混合比例</label>
           <span class="val mono" id="dBlendVal">100%</span>
           <input id="dBlend" type="range" min="0" max="100" step="1" value="100" />
         </div>
-        <button class="btn primary block" id="dExport" type="button" disabled>Render &amp; Export .WAV</button>
-        <button class="btn block" id="dSend" type="button" disabled>Send Processed Audio to -&gt; Module 03 Mastering</button>
+        <button class="btn primary block" id="dExport" type="button" disabled>渲染并导出 .WAV</button>
+        <button class="btn block" id="dSend" type="button" disabled>发送到 → 模块 03 母带</button>
       </section>
     </div>
   </div>
@@ -717,63 +743,63 @@ header.top .tag {
   <div id="module-spatial" class="module" role="tabpanel" aria-labelledby="tabSpatial" hidden>
     <div class="cloner-layout">
       <section class="card">
-        <h2><span class="step-no">05</span>8D Spatial &amp; Vibe Lab</h2>
+        <h2><span class="step-no">05</span>8D 空间与氛围</h2>
         <div id="sDrop" class="dropzone" role="button" tabindex="0">
-          <strong>Drop audio to place in space</strong>
+          <strong>拖入音频放入空间</strong>
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="sFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
-        <canvas id="sWave" class="wave-canvas" width="800" height="90" aria-label="Spatial waveform"></canvas>
+        <canvas id="sWave" class="wave-canvas" width="800" height="90" aria-label="空间波形"></canvas>
         <div class="transport">
-          <button class="btn primary" id="sPlay" type="button" disabled>Play</button>
-          <button class="btn" id="sLoop" type="button">Loop</button>
+          <button class="btn primary" id="sPlay" type="button" disabled>播放</button>
+          <button class="btn" id="sLoop" type="button">循环</button>
         </div>
-        <div id="sStatus" class="mono">Choose 8D orbit or a vibe preset.</div>
+        <div id="sStatus" class="mono">选择 8D 环绕或氛围预设。</div>
         <a id="sDownload" hidden href="#"></a>
       </section>
       <section class="card">
         <div class="presets">
-          <button class="btn active" type="button" data-spatial-panel="orbit">8D HRTF Spatial Orbit</button>
-          <button class="btn" type="button" data-spatial-panel="vibe">Aesthetic Vibe Presets</button>
+          <button class="btn active" type="button" data-spatial-panel="orbit">8D 空间环绕</button>
+          <button class="btn" type="button" data-spatial-panel="vibe">氛围预设</button>
         </div>
         <div id="sOrbitBox">
-          <canvas id="sRadar" class="radar" width="240" height="240" aria-label="Top-down head radar"></canvas>
-          <label class="check mono"><input id="sAuto" type="checkbox" checked /> Auto orbit</label>
+          <canvas id="sRadar" class="radar" width="240" height="240" aria-label="俯视头部雷达"></canvas>
+          <label class="check mono"><input id="sAuto" type="checkbox" checked /> 自动环绕</label>
           <div class="fader">
-            <label for="sSpeed">Orbit Speed</label>
+            <label for="sSpeed">环绕速度</label>
             <span class="val mono" id="sSpeedVal">0.50 rev/s</span>
             <input id="sSpeed" type="range" min="0.05" max="2" step="0.01" value="0.5" />
           </div>
           <div class="fader">
-            <label for="sDistance">Distance / Radius</label>
+            <label for="sDistance">距离 / 半径</label>
             <span class="val mono" id="sDistanceVal">2.0 m</span>
             <input id="sDistance" type="range" min="0.4" max="4" step="0.1" value="2" />
           </div>
         </div>
         <div id="sVibeBox" hidden>
           <div class="presets">
-            <button class="btn active" type="button" data-vibe="party">Next-Door Party / Bathroom Door</button>
-            <button class="btn" type="button" data-vibe="rain">Rainy Night in Car</button>
-            <button class="btn" type="button" data-vibe="vinyl">Vintage Vinyl / Lo-Fi Tape</button>
+            <button class="btn active" type="button" data-vibe="party">隔壁派对 / 浴室门外</button>
+            <button class="btn" type="button" data-vibe="rain">车里雨夜</button>
+            <button class="btn" type="button" data-vibe="vinyl">复古黑胶 / 低保真磁带</button>
           </div>
           <div class="fader">
-            <label for="sIntensity">Intensity</label>
+            <label for="sIntensity">强度</label>
             <span class="val mono" id="sIntensityVal">60%</span>
             <input id="sIntensity" type="range" min="0" max="100" step="1" value="60" />
           </div>
           <div class="fader">
-            <label for="sRain">Rain Volume</label>
+            <label for="sRain">雨声音量</label>
             <span class="val mono" id="sRainVal">55%</span>
             <input id="sRain" type="range" min="0" max="100" step="1" value="55" />
           </div>
           <div class="fader">
-            <label for="sCrackle">Vinyl Crackle</label>
+            <label for="sCrackle">黑胶噼啪声</label>
             <span class="val mono" id="sCrackleVal">40%</span>
             <input id="sCrackle" type="range" min="0" max="100" step="1" value="40" />
           </div>
         </div>
-        <button class="btn primary block" id="sExport" type="button" disabled>Render &amp; Export .WAV</button>
-        <button class="btn block" id="sSend" type="button" disabled>Send Processed Audio to -&gt; Module 03 Mastering</button>
+        <button class="btn primary block" id="sExport" type="button" disabled>渲染并导出 .WAV</button>
+        <button class="btn block" id="sSend" type="button" disabled>发送到 → 模块 03 母带</button>
       </section>
     </div>
   </div>
@@ -1757,13 +1783,13 @@ header.top .tag {
   /* ---------- decode file ---------- */
   async function loadFile(file) {
     const ctx = ensureCtx();
-    setStatus("Decoding…");
+    setStatus("正在解码…");
     const arr = await file.arrayBuffer();
     let buffer;
     try {
       buffer = await ctx.decodeAudioData(arr.slice(0));
     } catch (e) {
-      setStatus("Could not decode this file.");
+      setStatus("无法解码这个文件。");
       throw e;
     }
     stopSource(false);
@@ -1811,21 +1837,21 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
     // grid
-    g.strokeStyle = "#1A1D24";
+    g.strokeStyle = "#bdbdbd";
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(0, h/2); g.lineTo(w, h/2); g.stroke();
     if (!state.waveform) {
-      g.fillStyle = "#5A5F6A";
-      g.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
-      g.fillText("Drop audio / video to begin", 16, h/2 + 4);
+      g.fillStyle = "#111111";
+      g.font = "16px ui-sans-serif, \"PingFang SC\", \"Microsoft YaHei\", sans-serif";
+      g.fillText("拖入音频 / 视频开始", 16, h/2 + 4);
       return;
     }
     const peaks = state.waveform;
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.globalAlpha = 0.9;
     g.beginPath();
     for (let i = 0; i < peaks.length; i++) {
@@ -1953,7 +1979,7 @@ header.top .tag {
 
   async function renderWav() {
     if (!state.buffer) return;
-    setStatus("Rendering…");
+    setStatus("正在渲染…");
     $("btnRender").disabled = true;
     try {
       const rendered = await renderToBuffer();
@@ -1966,10 +1992,10 @@ header.top .tag {
       const wav = encodeWav24(rendered);
       const name = state.fileName + "_reverbed.wav";
       await saveOrShare(wav, name);
-      setStatus("Exported " + name + " · peak " + (20*Math.log10(peak+1e-12)).toFixed(2) + " dBFS");
+      setStatus("已导出 " + name + " · 峰值 " + (20*Math.log10(peak+1e-12)).toFixed(2) + " dBFS");
     } catch (e) {
       console.error(e);
-      setStatus("Render failed: " + (e.message || e));
+      setStatus("渲染失败：" + (e.message || e));
     } finally {
       $("btnRender").disabled = false;
     }
@@ -2042,7 +2068,7 @@ header.top .tag {
       link.href = url;
       link.download = name;
       link.hidden = false;
-      link.textContent = "Download " + name;
+      link.textContent = "下载 " + name;
     }
   }
 
@@ -2051,12 +2077,12 @@ header.top .tag {
   function setStatus(t) { const s = $("status"); if (s) s.textContent = t; }
   function updateTransportUI() {
     const b = $("btnPlay");
-    if (b) b.textContent = state.playing ? "Pause" : "Play";
+    if (b) b.textContent = state.playing ? "暂停" : "播放";
     const by = $("btnBypass");
     if (by) {
       by.classList.toggle("active", state.bypass);
       by.setAttribute("aria-pressed", state.bypass ? "true" : "false");
-      by.textContent = state.bypass ? "A/B BYPASS · DRY" : "A/B BYPASS · WET";
+      by.textContent = state.bypass ? "A/B 旁通 · 原声" : "A/B 旁通 · 效果开";
     }
     const lp = $("btnLoop");
     if (lp) lp.classList.toggle("active", state.loop);
@@ -2180,7 +2206,7 @@ header.top .tag {
     syncSlidersFromState();
     updateTransportUI();
     drawWaveform(false);
-    setStatus("Ready · My Video Reference loaded");
+    setStatus("就绪 · 已载入我的视频参考");
   }
 
   // PWA SW
@@ -2801,11 +2827,11 @@ header.top .tag {
   }
 
   function roomSizeLabel(rt) {
-    if (rt < 0.7) return "Tight booth";
-    if (rt < 1.25) return "Small room";
-    if (rt < 2.15) return "Medium room";
-    if (rt < 3.6) return "Large hall";
-    return "Vast hall";
+    if (rt < 0.7) return "紧凑隔音间";
+    if (rt < 1.25) return "小房间";
+    if (rt < 2.15) return "中等房间";
+    if (rt < 3.6) return "大厅";
+    return "超大空间";
   }
 
   function hashSeed(parts) {
@@ -2821,31 +2847,31 @@ header.top .tag {
   async function analyzeReference(buffer, onProgress) {
     const duration = buffer.duration;
     if (!(duration >= 0.5)) {
-      throw new Error("This reference is too short to measure a reverb tail. Use a recording at least half a second long.");
+      throw new Error("这段参考太短，测不出混响尾音。请用至少半秒的录音。");
     }
-    onProgress(0.12, "Measuring level…");
+    onProgress(0.12, "正在测量电平…");
     const ds = downsample(buffer, 24000);
     const lvl = levelStats(ds.mono);
     if (lvl.peak < 1e-4 || lvl.rms < 1e-5) {
-      throw new Error("This reference looks silent. Choose a track with audible sound.");
+      throw new Error("这段参考几乎没有声音。请换一首听得见的曲目。");
     }
     await yieldUI();
-    onProgress(0.28, "Finding phrase endings…");
+    onProgress(0.28, "正在寻找乐句结尾…");
     const broad = collectRT(ds.mono, ds.sr);
     await yieldUI();
-    onProgress(0.42, "Schroeder decay, low band…");
+    onProgress(0.42, "衰减分析，低频段…");
     const lowSig = applyBand(ds.mono, 125, 400, ds.sr);
     const low = collectRT(lowSig, ds.sr);
     await yieldUI();
-    onProgress(0.55, "Schroeder decay, mid band…");
+    onProgress(0.55, "衰减分析，中频段…");
     const midSig = applyBand(ds.mono, 400, 3000, ds.sr);
     const mid = collectRT(midSig, ds.sr);
     await yieldUI();
-    onProgress(0.68, "Schroeder decay, high band…");
+    onProgress(0.68, "衰减分析，高频段…");
     const highSig = applyBand(ds.mono, 3000, 10000, ds.sr);
     const high = collectRT(highSig, ds.sr);
     await yieldUI();
-    onProgress(0.8, "Reading tone, width, and pre-delay…");
+    onProgress(0.8, "正在读取音色、宽度与预延迟…");
 
     const segs = broad.segs.length ? broad.segs : (mid.segs.length ? mid.segs : high.segs);
     const dt = broad.segs.length ? broad.dt : (mid.segs.length ? mid.dt : high.dt);
@@ -2903,7 +2929,7 @@ header.top .tag {
       fp.rt60Low, fp.rt60Mid, fp.rt60High, fp.preDelay,
       fp.warmth, fp.lowCut, fp.width, fp.earlyFrac
     ]);
-    onProgress(1, "Fingerprint ready");
+    onProgress(1, "指纹已就绪");
     return fp;
   }
 
@@ -3224,12 +3250,12 @@ header.top .tag {
     const send = $("cBtnSend");
     if (send) send.disabled = !ready;
     if (quick) quick.disabled = !state.refBuffer;
-    if (play) play.textContent = state.playing ? "Pause" : "Play";
+    if (play) play.textContent = state.playing ? "暂停" : "播放";
     const by = $("cBtnBypass");
     if (by) {
       by.classList.toggle("active", state.bypass);
       by.setAttribute("aria-pressed", state.bypass ? "true" : "false");
-      by.textContent = state.bypass ? "A/B BYPASS · DRY" : "A/B BYPASS (Dry vs. Cloned Reverb)";
+      by.textContent = state.bypass ? "A/B 旁通 · 原声" : "A/B 旁通（原声 vs 克隆混响）";
     }
     const lp = $("cBtnLoop");
     if (lp) {
@@ -3237,7 +3263,7 @@ header.top .tag {
       lp.setAttribute("aria-pressed", state.loop ? "true" : "false");
     }
     const q = $("cBtnQuick");
-    if (q && state.refBuffer) q.textContent = state.refPlaying ? "Stop Reference" : "Quick Listen: Reference Track";
+    if (q && state.refBuffer) q.textContent = state.refPlaying ? "停止参考曲" : "试听参考曲";
   }
 
   function showFingerprint(fp) {
@@ -3253,9 +3279,9 @@ header.top .tag {
     $("cFpWidth").textContent = Math.round(fp.width) + "%";
     $("cFpMix").textContent = Math.round(fp.mix) + "%";
     $("cFpBands").textContent =
-      "Bands low / mid / high  " +
+      "频段 低 / 中 / 高  " +
       fp.rt60Low.toFixed(2) + " / " + fp.rt60Mid.toFixed(2) + " / " + fp.rt60High.toFixed(2) +
-      " s · estimated from the mix, not a studio measurement.";
+      " 秒 · 从混音估算，不是录音棚实测。";
   }
 
   function paramsFromFingerprint(fp) {
@@ -3309,7 +3335,7 @@ header.top .tag {
 
   async function playTarget() {
     if (!state.targetBuffer || !state.fingerprint) {
-      setStatus("Load a reference (or a saved clone) and a target before playback.", true);
+      setStatus("请先载入参考曲（或已保存的克隆）和目标音频，再播放。", true);
       return;
     }
     stopRef();
@@ -3355,7 +3381,7 @@ header.top .tag {
 
   async function quickListen() {
     if (!state.refBuffer) {
-      setStatus("Drop a reference track before Quick Listen.", true);
+      setStatus("请先拖入参考曲，再试听。", true);
       return;
     }
     if (state.refPlaying) { stopRef(); return; }
@@ -3377,7 +3403,7 @@ header.top .tag {
     state.refGain = g;
     state.refPlaying = true;
     refreshTransport();
-    setStatus("Playing the reference track.", false);
+    setStatus("正在播放参考曲。", false);
   }
 
   function seekTo(ratio) {
@@ -3428,20 +3454,20 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#1A1D24";
+    g.strokeStyle = "#bdbdbd";
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
     if (!state.waveform) {
-      g.fillStyle = "#5A5F6A";
-      g.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
-      g.fillText("Drop target audio to begin", 16, h / 2 + 4);
+      g.fillStyle = "#111111";
+      g.font = "16px ui-sans-serif, \"PingFang SC\", \"Microsoft YaHei\", sans-serif";
+      g.fillText("拖入目标音频开始", 16, h / 2 + 4);
       return;
     }
     const peaks = state.waveform;
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.beginPath();
     for (let i = 0; i < peaks.length; i++) {
       const x = (i / peaks.length) * w;
@@ -3486,10 +3512,10 @@ header.top .tag {
     const ctx = ensureCtx();
     let arr;
     try { arr = await file.arrayBuffer(); }
-    catch (_) { throw new Error("Could not read this file."); }
+    catch (_) { throw new Error("无法读取这个文件。"); }
     try { return await ctx.decodeAudioData(arr.slice(0)); }
     catch (_) {
-      throw new Error("Could not decode this file. Try mp3, wav, m4a, aac, flac, ogg, mp4, or mov.");
+      throw new Error("无法解码这个文件。请试试 mp3、wav、m4a、aac、flac、ogg、mp4 或 mov。");
     }
   }
 
@@ -3500,14 +3526,14 @@ header.top .tag {
 
   async function loadReference(file) {
     const gen = ++state.analyzeGen;
-    setStatus("Decoding reference…", false);
-    setProgress(0.05, "Decoding reference…");
+    setStatus("正在解码参考曲…", false);
+    setProgress(0.05, "正在解码参考曲…");
     let buffer;
     try {
       buffer = await decodeFile(file);
     } catch (err) {
       hideProgress();
-      setStatus(err.message || "Could not decode this file.", true);
+      setStatus(err.message || "无法解码这个文件。", true);
       return;
     }
     if (gen !== state.analyzeGen) return;
@@ -3523,23 +3549,23 @@ header.top .tag {
       const params = paramsFromFingerprint(fp);
       params.outputGainDb = 0;
       const note = fp.uncertain
-        ? "Cloned with a cautious estimate — few clean endings. Adjust by ear. Re-Match returns to these values."
-        : "Cloned from " + state.refName + ". Drop a target, then fine-tune or render.";
+        ? "已谨慎估算克隆（干净结尾较少）。请靠耳朵微调。「重新匹配参考」可回到这些数值。"
+        : "已从 " + state.refName + " 克隆。拖入目标音频，再微调或渲染。";
       adoptFingerprint(fp, params, note);
     } catch (err) {
       if (gen !== state.analyzeGen) return;
-      setStatus(err.message || "Could not analyze this reference.", true);
+      setStatus(err.message || "无法分析这段参考。", true);
     } finally {
       if (gen === state.analyzeGen) hideProgress();
     }
   }
 
   async function loadTarget(file) {
-    setStatus("Decoding target…", false);
+    setStatus("正在解码目标音频…", false);
     let buffer;
     try { buffer = await decodeFile(file); }
     catch (err) {
-      setStatus(err.message || "Could not decode this file.", true);
+      setStatus(err.message || "无法解码这个文件。", true);
       return;
     }
     stopTarget(false);
@@ -3553,9 +3579,9 @@ header.top .tag {
     const quiet = levelStats(buffer.getChannelData(0)).peak < 1e-4;
     const info = (file.name || "audio") + " · " + buffer.duration.toFixed(2) + "s · " + ch + "ch · " + Math.round(buffer.sampleRate) + " Hz";
     if (!state.fingerprint) {
-      setStatus(info + " · Analyze a reference or load a saved clone to hear the reverb.", true);
+      setStatus(info + " · 请先分析参考曲或载入已保存的克隆，才能听到混响。", true);
     } else if (quiet) {
-      setStatus(info + " · This target looks very quiet.", false);
+      setStatus(info + " · 这段目标音频似乎很轻。", false);
     } else {
       setStatus(info, false);
     }
@@ -3583,7 +3609,7 @@ header.top .tag {
     if (!items.length) {
       const li = document.createElement("li");
       li.className = "empty-note";
-      li.textContent = "No saved clones yet.";
+      li.textContent = "还没有保存的克隆。";
       ul.appendChild(li);
       return;
     }
@@ -3592,17 +3618,17 @@ header.top .tag {
       li.className = "clone-item";
       const name = document.createElement("span");
       name.className = "name mono";
-      name.textContent = item.name || "Untitled";
+      name.textContent = item.name || "未命名";
       const load = document.createElement("button");
       load.type = "button";
       load.className = "btn clone-load";
-      load.textContent = "Load";
+      load.textContent = "载入";
       load.dataset.id = item.id;
       load.addEventListener("click", () => loadPreset(item.id));
       const del = document.createElement("button");
       del.type = "button";
       del.className = "btn clone-delete";
-      del.textContent = "Delete";
+      del.textContent = "删除";
       del.dataset.id = item.id;
       del.addEventListener("click", () => deletePreset(item.id));
       li.appendChild(name);
@@ -3614,12 +3640,12 @@ header.top .tag {
 
   function savePreset() {
     if (!state.fingerprint) {
-      setStatus("Analyze a reference before saving a clone.", true);
+      setStatus("请先分析参考曲，再保存克隆。", true);
       return;
     }
     const name = ($("cPresetName").value || "").trim().slice(0, 48);
     if (!name) {
-      setStatus("Type a name, then save the cloned preset.", true);
+      setStatus("请先输入名称，再保存克隆预设。", true);
       $("cPresetName").focus();
       return;
     }
@@ -3634,17 +3660,17 @@ header.top .tag {
     list.unshift(item);
     try { writePresets(list); }
     catch (_) {
-      setStatus("Could not save the preset in this browser.", true);
+      setStatus("这个浏览器无法保存预设。", true);
       return;
     }
     renderPresetList();
-    setStatus("Saved clone “" + name + "”.", false);
+    setStatus("已保存克隆「" + name + "」。", false);
   }
 
   function loadPreset(id) {
     const item = readPresets().find((p) => p.id === id);
     if (!item || !item.fingerprint) {
-      setStatus("That saved clone could not be read.", true);
+      setStatus("无法读取这个已保存的克隆。", true);
       renderPresetList();
       return;
     }
@@ -3657,7 +3683,7 @@ header.top .tag {
       width: item.fingerprint.width,
       outputGainDb: 0
     }, item.params || {});
-    adoptFingerprint(item.fingerprint, params, "Loaded clone “" + item.name + "”. Drop a target to process it.");
+    adoptFingerprint(item.fingerprint, params, "已载入克隆「" + item.name + "」。拖入目标音频进行处理。");
     const field = $("cPresetName");
     if (field) field.value = item.name || "";
   }
@@ -3666,7 +3692,7 @@ header.top .tag {
     const list = readPresets().filter((p) => p.id !== id);
     try { writePresets(list); } catch (_) {}
     renderPresetList();
-    setStatus("Deleted the saved clone.", false);
+    setStatus("已删除该克隆。", false);
   }
 
   function rematch() {
@@ -3679,7 +3705,7 @@ header.top .tag {
     syncSliders();
     refreshIR(true);
     applyParams(true);
-    setStatus("Restored the cloned values.", false);
+    setStatus("已恢复克隆数值。", false);
   }
 
   function encodeWav24(audioBuffer) {
@@ -3748,7 +3774,7 @@ header.top .tag {
       link.href = url;
       link.download = name;
       link.hidden = false;
-      link.textContent = "Download " + name;
+      link.textContent = "下载 " + name;
     }
   }
 
@@ -3844,12 +3870,12 @@ header.top .tag {
 
   async function renderWav() {
     if (!state.targetBuffer || !state.fingerprint) {
-      setStatus("Nothing to render yet.", true);
+      setStatus("还没有可渲染的内容。", true);
       return;
     }
     const btn = $("cBtnRender");
     if (btn) btn.disabled = true;
-    setStatus("Rendering…", false);
+    setStatus("正在渲染…", false);
     try {
       const rendered = await renderToBuffer();
       if (!rendered) return;
@@ -3865,9 +3891,9 @@ header.top .tag {
       const name = state.targetName + "_reverbed.wav";
       await saveOrShare(wav, name);
       const db = 20 * Math.log10(peak + 1e-12);
-      setStatus("Exported " + name + " · peak " + db.toFixed(2) + " dBFS", false);
+      setStatus("已导出 " + name + " · 峰值 " + db.toFixed(2) + " dBFS", false);
     } catch (err) {
-      setStatus("Render failed: " + (err && err.message ? err.message : err), true);
+      setStatus("渲染失败：" + (err && err.message ? err.message : err), true);
     } finally {
       refreshTransport();
     }
@@ -4134,12 +4160,12 @@ header.top .tag {
     if (by) {
       by.classList.toggle("active", state.bypass);
       by.setAttribute("aria-pressed", state.bypass ? "true" : "false");
-      by.textContent = state.bypass ? "A/B BYPASS · LEVEL-MATCHED" : "A/B BYPASS (Level-Matched vs Boosted)";
+      by.textContent = state.bypass ? "A/B 旁通 · 电平匹配" : "A/B 旁通（电平匹配 vs 提升）";
     }
     const play = $("mPlay");
     if (play) {
       play.disabled = !state.buffer;
-      play.textContent = state.playing ? "Pause" : "Play";
+      play.textContent = state.playing ? "暂停" : "播放";
     }
     const exp = $("mExport");
     if (exp) exp.disabled = !state.buffer;
@@ -4277,18 +4303,18 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#1A1D24";
+    g.strokeStyle = "#bdbdbd";
     g.beginPath();
     g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
     if (!state.peaks) {
-      g.fillStyle = "#5A5F6A";
-      g.font = "12px ui-monospace, Menlo, monospace";
-      g.fillText("Drop audio to master", 16, h / 2 + 4);
+      g.fillStyle = "#111111";
+      g.font = "16px ui-sans-serif, \"PingFang SC\", \"Microsoft YaHei\", sans-serif";
+      g.fillText("拖入音频做母带", 16, h / 2 + 4);
       return;
     }
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.beginPath();
     for (let i = 0; i < state.peaks.length; i++) {
       const x = (i / state.peaks.length) * w;
@@ -4316,22 +4342,22 @@ header.top .tag {
     state.offset = 0;
     buildPeaks();
     draw();
-    setStatus("Measuring loudness…", false);
+    setStatus("正在测量响度…", false);
     syncControls();
     await renderProcessed();
     if (!state.report) return;
-    setStatus(state.fileName + " · target " + state.params.targetLufs.toFixed(0) + " LUFS · measured " + state.report.lufs.toFixed(1) + " LUFS", false);
+    setStatus(state.fileName + " · 目标 " + state.params.targetLufs.toFixed(0) + " LUFS · 测得 " + state.report.lufs.toFixed(1) + " LUFS", false);
   }
 
   async function loadFile(file) {
     const ctx = ensureCtx();
-    setStatus("Decoding…", false);
+    setStatus("正在解码…", false);
     let buffer;
     try {
       const arr = await file.arrayBuffer();
       buffer = await ctx.decodeAudioData(arr.slice(0));
     } catch (_) {
-      setStatus("Could not decode this file. Try mp3, wav, m4a, aac, flac, ogg, mp4, or mov.", true);
+      setStatus("无法解码这个文件。请试试 mp3、wav、m4a、aac、flac、ogg、mp4 或 mov。", true);
       return;
     }
     await adoptBuffer(buffer, file.name || "audio");
@@ -4339,12 +4365,12 @@ header.top .tag {
 
   async function exportWav() {
     if (!state.raw) {
-      setStatus("Load audio before exporting.", true);
+      setStatus("请先载入音频，再导出。", true);
       return;
     }
     const btn = $("mExport");
     if (btn) btn.disabled = true;
-    setStatus("Rendering master…", false);
+    setStatus("正在渲染母带…", false);
     try {
       await renderProcessed();
       const rep = state.raw;
@@ -4352,9 +4378,9 @@ header.top .tag {
       const name = state.fileName + "_mastered.wav";
       await saveOrShare(blob, name, "mDownload");
       const db = 20 * Math.log10(rep.peak + 1e-12);
-      setStatus("Exported " + name + " · " + rep.lufs.toFixed(1) + " LUFS · peak " + db.toFixed(2) + " dBFS", false);
+      setStatus("已导出 " + name + " · " + rep.lufs.toFixed(1) + " LUFS · 峰值 " + db.toFixed(2) + " dBFS", false);
     } catch (err) {
-      setStatus("Render failed: " + (err && err.message ? err.message : err), true);
+      setStatus("渲染失败：" + (err && err.message ? err.message : err), true);
     } finally {
       syncControls();
     }
@@ -4383,7 +4409,7 @@ header.top .tag {
       link.href = url;
       link.download = name;
       link.hidden = false;
-      link.textContent = "Download " + name;
+      link.textContent = "下载 " + name;
     }
   }
 
@@ -4599,7 +4625,7 @@ header.top .tag {
     const play = $("dPlay");
     if (play) {
       play.disabled = !state.buffer;
-      play.textContent = state.playing ? "Pause" : "Play";
+      play.textContent = state.playing ? "暂停" : "播放";
     }
     const exp = $("dExport");
     if (exp) exp.disabled = !state.buffer;
@@ -4718,7 +4744,7 @@ header.top .tag {
     state.timer = setTimeout(async () => {
       const ratio = currentRatio();
       const was = state.playing;
-      setStatus("Updating preview…", false);
+      setStatus("正在更新预览…", false);
       await renderProcessed();
       setStatus(describe(), false);
       if (was && state.processed) {
@@ -4731,7 +4757,7 @@ header.top .tag {
   function describe() {
     const p = state.params;
     const bpm = state.bpm ? state.bpm + " BPM · " : "";
-    return bpm + "pitch " + (p.pitch >= 0 ? "+" : "") + p.pitch.toFixed(1) + " st · speed " + p.tempo.toFixed(2) + "× · " + p.mode;
+    return bpm + "音高 " + (p.pitch >= 0 ? "+" : "") + p.pitch.toFixed(1) + " st · 速度 " + p.tempo.toFixed(2) + "× · " + ({original:"原版",karaoke:"卡拉OK",center:"中置人声"}[p.mode] || p.mode);
   }
 
   function buildPeaks() {
@@ -4766,7 +4792,7 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
     if (state.markA != null && state.markB != null) {
       const a = Math.min(state.markA, state.markB) * w;
@@ -4774,16 +4800,16 @@ header.top .tag {
       g.fillStyle = "rgba(255,159,28,0.16)";
       g.fillRect(a, 0, Math.max(1, b - a), h);
     }
-    g.strokeStyle = "#1A1D24";
+    g.strokeStyle = "#bdbdbd";
     g.beginPath();
     g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
     if (!state.peaks) {
-      g.fillStyle = "#5A5F6A";
-      g.font = "12px ui-monospace, Menlo, monospace";
-      g.fillText("Drop audio for pitch, speed, vocals", 16, h / 2 + 4);
+      g.fillStyle = "#111111";
+      g.font = "16px ui-sans-serif, \"PingFang SC\", \"Microsoft YaHei\", sans-serif";
+      g.fillText("拖入音频做变调、变速、人声", 16, h / 2 + 4);
       return;
     }
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.beginPath();
     for (let i = 0; i < state.peaks.length; i++) {
       const x = (i / state.peaks.length) * w;
@@ -4799,14 +4825,14 @@ header.top .tag {
       g.lineWidth = 2;
       g.beginPath();
       g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
-      g.fillStyle = "#FF9F1C";
-      g.font = "11px ui-monospace, Menlo, monospace";
+      g.fillStyle = "#9a3412";
+      g.font = "14px ui-sans-serif, sans-serif";
       g.fillText(label, x + 4, 14);
     };
     mark(state.markA, "A");
     mark(state.markB, "B");
     const x = currentRatio() * w;
-    g.strokeStyle = "#E8EAED";
+    g.strokeStyle = "#111111";
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
@@ -4832,31 +4858,31 @@ header.top .tag {
     buildPeaks();
     draw();
     syncControls();
-    setStatus("Shaping pitch and time…", false);
+    setStatus("正在处理音高与时间…", false);
     await renderProcessed();
     setStatus(describe(), false);
   }
 
   async function loadFile(file) {
     const ctx = ensureCtx();
-    setStatus("Decoding…", false);
+    setStatus("正在解码…", false);
     try {
       const arr = await file.arrayBuffer();
       const buffer = await ctx.decodeAudioData(arr.slice(0));
       await adoptBuffer(buffer, file.name || "audio");
     } catch (_) {
-      setStatus("Could not decode this file. Try mp3, wav, m4a, aac, flac, ogg, mp4, or mov.", true);
+      setStatus("无法解码这个文件。请试试 mp3、wav、m4a、aac、flac、ogg、mp4 或 mov。", true);
     }
   }
 
   async function exportWav() {
     if (!state.buffer) {
-      setStatus("Load audio before exporting.", true);
+      setStatus("请先载入音频，再导出。", true);
       return;
     }
     const btn = $("dExport");
     if (btn) btn.disabled = true;
-    setStatus("Rendering deck…", false);
+    setStatus("正在渲染变调台…", false);
     try {
       await renderProcessed();
       const rep = state.raw;
@@ -4864,9 +4890,9 @@ header.top .tag {
       const name = state.fileName + "_deck.wav";
       await share(blob, name);
       const db = 20 * Math.log10((rep.peak || 0) + 1e-12);
-      setStatus("Exported " + name + " · peak " + db.toFixed(2) + " dBFS", false);
+      setStatus("已导出 " + name + " · 峰值 " + db.toFixed(2) + " dBFS", false);
     } catch (err) {
-      setStatus("Render failed: " + (err && err.message ? err.message : err), true);
+      setStatus("渲染失败：" + (err && err.message ? err.message : err), true);
     } finally {
       syncControls();
     }
@@ -4893,7 +4919,7 @@ header.top .tag {
       link.hidden = false;
       link.href = url;
       link.download = name;
-      link.textContent = "Download " + name;
+      link.textContent = "下载 " + name;
     }
   }
 
@@ -4945,13 +4971,13 @@ header.top .tag {
     $("dPointA").addEventListener("click", () => {
       state.arm = "A";
       state.markA = currentRatio();
-      setStatus("Point A set. Click the waveform to move it.", false);
+      setStatus("已设点 A。再点波形可移动它。", false);
       draw();
     });
     $("dPointB").addEventListener("click", () => {
       state.arm = "B";
       state.markB = currentRatio();
-      setStatus("Point B set. Loop plays between A and B.", false);
+      setStatus("已设点 B。循环会在 A 与 B 之间播放。", false);
       draw();
       if (state.playing) play();
     });
@@ -5222,7 +5248,7 @@ header.top .tag {
     const play = $("sPlay");
     if (play) {
       play.disabled = !state.buffer;
-      play.textContent = state.playing ? "Pause" : "Play";
+      play.textContent = state.playing ? "暂停" : "播放";
     }
     const exp = $("sExport");
     if (exp) exp.disabled = !state.buffer;
@@ -5243,12 +5269,12 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
     const cx = w / 2;
     const cy = h / 2;
     const rad = Math.min(w, h) * 0.38;
-    g.strokeStyle = "#2E323B";
+    g.strokeStyle = "#444444";
     g.lineWidth = 1;
     g.beginPath();
     g.arc(cx, cy, rad, 0, Math.PI * 2);
@@ -5256,12 +5282,12 @@ header.top .tag {
     g.beginPath();
     g.arc(cx, cy, rad * 0.55, 0, Math.PI * 2);
     g.stroke();
-    g.strokeStyle = "#1A1D24";
+    g.strokeStyle = "#bdbdbd";
     g.beginPath();
     g.moveTo(cx - rad, cy); g.lineTo(cx + rad, cy);
     g.moveTo(cx, cy - rad); g.lineTo(cx, cy + rad);
     g.stroke();
-    g.fillStyle = "#E8EAED";
+    g.fillStyle = "#111111";
     g.beginPath();
     g.arc(cx, cy, 5, 0, Math.PI * 2);
     g.fill();
@@ -5274,7 +5300,7 @@ header.top .tag {
     g.beginPath();
     g.arc(px, py, 8, 0, Math.PI * 2);
     g.fill();
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.beginPath();
     g.moveTo(cx, cy);
     g.lineTo(px, py);
@@ -5294,9 +5320,9 @@ header.top .tag {
     }
     const g = canvas.getContext("2d");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.fillStyle = "#0E1014";
+    g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#2EC4B6";
+    g.strokeStyle = "#0f766e";
     g.beginPath();
     for (let i = 0; i < state.peaks.length; i++) {
       const x = (i / state.peaks.length) * w;
@@ -5410,21 +5436,21 @@ header.top .tag {
     state.peaks = peaks;
     drawWave();
     if (state.params.panel === "vibe") {
-      setStatus("Building vibe…", false);
+      setStatus("正在生成氛围…", false);
       await ensureVibeBuffer();
     }
     syncControls();
-    setStatus(state.fileName + " · " + (state.params.panel === "orbit" ? "8D orbit" : state.params.vibe), false);
+    setStatus(state.fileName + " · " + (state.params.panel === "orbit" ? "8D 环绕" : ({party:"隔壁派对",rain:"车里雨夜",vinyl:"复古黑胶"}[state.params.vibe] || state.params.vibe)), false);
   }
 
   async function loadFile(file) {
     const ctx = ensureCtx();
-    setStatus("Decoding…", false);
+    setStatus("正在解码…", false);
     try {
       const buffer = await ctx.decodeAudioData((await file.arrayBuffer()).slice(0));
       await adoptBuffer(buffer, file.name || "audio");
     } catch (_) {
-      setStatus("Could not decode this file. Try mp3, wav, m4a, aac, flac, ogg, mp4, or mov.", true);
+      setStatus("无法解码这个文件。请试试 mp3、wav、m4a、aac、flac、ogg、mp4 或 mov。", true);
     }
   }
 
@@ -5465,12 +5491,12 @@ header.top .tag {
 
   async function exportWav() {
     if (!state.buffer) {
-      setStatus("Load audio before exporting.", true);
+      setStatus("请先载入音频，再导出。", true);
       return;
     }
     const btn = $("sExport");
     if (btn) btn.disabled = true;
-    setStatus("Rendering spatial mix…", false);
+    setStatus("正在渲染空间混音…", false);
     try {
       const rep = state.params.panel === "orbit" ? await renderOrbitBuffer() : (await ensureVibeBuffer(), state.raw);
       if (!rep) throw new Error("Nothing to render");
@@ -5497,12 +5523,12 @@ header.top .tag {
         link.hidden = false;
         link.href = url;
         link.download = name;
-        link.textContent = "Download " + name;
+        link.textContent = "下载 " + name;
       }
       const db = 20 * Math.log10((rep.peak || 0) + 1e-12);
-      setStatus("Exported " + name + " · peak " + db.toFixed(2) + " dBFS", false);
+      setStatus("已导出 " + name + " · 峰值 " + db.toFixed(2) + " dBFS", false);
     } catch (err) {
-      setStatus("Render failed: " + (err && err.message ? err.message : err), true);
+      setStatus("渲染失败：" + (err && err.message ? err.message : err), true);
     } finally {
       syncControls();
     }
@@ -5526,9 +5552,9 @@ header.top .tag {
     state.timer = setTimeout(async () => {
       if (state.params.panel !== "vibe" || !state.buffer) return;
       const was = state.playing;
-      setStatus("Updating vibe…", false);
+      setStatus("正在更新氛围…", false);
       await ensureVibeBuffer();
-      setStatus(state.fileName + " · " + state.params.vibe, false);
+      setStatus(state.fileName + " · " + ({party:"隔壁派对",rain:"车里雨夜",vinyl:"复古黑胶"}[state.params.vibe] || state.params.vibe), false);
       if (was) play();
     }, 80);
   }
@@ -5654,11 +5680,11 @@ header.top .tag {
   "use strict";
 
   const TABS = [
-    ["studio", "tabStudio", "module-studio", "STUDIO"],
-    ["cloner", "tabCloner", "module-cloner", "CLONER"],
-    ["master", "tabMaster", "module-master", "MASTER"],
-    ["deck", "tabDeck", "module-deck", "DECK"],
-    ["spatial", "tabSpatial", "module-spatial", "SPATIAL"]
+    ["studio", "tabStudio", "module-studio", "录音棚"],
+    ["cloner", "tabCloner", "module-cloner", "克隆"],
+    ["master", "tabMaster", "module-master", "母带"],
+    ["deck", "tabDeck", "module-deck", "变调"],
+    ["spatial", "tabSpatial", "module-spatial", "空间"]
   ];
 
   function show(which) {
@@ -5676,7 +5702,7 @@ header.top .tag {
       }
       if (on && led) {
         led.textContent = row[3];
-        led.style.color = on && row[0] !== "studio" ? "#2EC4B6" : "";
+        led.style.color = on && row[0] !== "studio" ? "#0f766e" : "";
       }
     });
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));

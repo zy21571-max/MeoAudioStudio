@@ -1,13 +1,13 @@
 {
   "name": "Aura Studio",
   "short_name": "Aura Studio",
-  "description": "Offline studio — reverb, cloner, master, pitch, and 8D spatial",
+  "description": "离线录音棚 — 混响、克隆、母带、变调与 8D 空间",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#121316",
-  "theme_color": "#121316",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
