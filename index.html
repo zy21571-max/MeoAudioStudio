@@ -255,6 +255,56 @@ header.top .tag {
 }
 .dropzone strong { color: var(--text); display: block; margin-bottom: 4px; }
 .clip { display: none; }
+
+.accomp-block { margin-top: 10px; }
+.dropzone-sm { padding: 12px 12px; }
+.dropzone-sm strong { font-size: 0.98rem; }
+.accomp-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.accomp-list:empty { display: none; }
+.accomp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+.accomp-item .name {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+.accomp-item .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.accomp-item .btn-remove {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #111;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.accomp-item .btn-remove:hover,
+.accomp-item .btn-remove:focus-visible {
+  border-color: #111;
+  outline: 2px solid #111;
+  outline-offset: 1px;
+}
 .wave-canvas {
   width: 100%;
   height: 120px;
@@ -637,6 +687,14 @@ header.top .tag {
           <span class="mono">mp3 wav m4a aac flac ogg mp4 mov</span>
         </div>
         <input id="mFile" class="clip" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
+        <div class="accomp-block">
+          <div id="mAccompDrop" class="dropzone dropzone-sm" role="button" tabindex="0" aria-label="上传伴奏，可多选">
+            <strong>上传伴奏（可选，可多选）</strong>
+            <span class="mono">不上传就不合并 · 可多次添加</span>
+          </div>
+          <input id="mAccompFile" class="clip" type="file" multiple accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.mp4,.mov" />
+          <ul id="mAccompList" class="accomp-list" aria-label="已上传伴奏"></ul>
+        </div>
         <canvas id="mWave" class="wave-canvas" width="800" height="120" aria-label="母带波形"></canvas>
         <div class="transport">
           <button class="btn primary" id="mPlay" type="button" disabled>播放</button>
@@ -4034,7 +4092,9 @@ header.top .tag {
     peaks: null,
     raf: 0,
     timer: 0,
-    token: 0
+    token: 0,
+    accomp: [],
+    accompSeq: 0
   };
 
   function $(id) { return document.getElementById(id); }
@@ -4053,6 +4113,133 @@ header.top .tag {
     if (!el) return;
     el.textContent = t;
     el.classList.toggle("is-error", !!bad);
+  }
+
+
+  function renderAccompList() {
+    const list = $("mAccompList");
+    if (!list) return;
+    list.innerHTML = "";
+    state.accomp.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "accomp-item";
+      li.dataset.id = String(item.id);
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = item.name;
+      const meta = document.createElement("span");
+      meta.className = "meta mono";
+      meta.textContent = item.buffer.duration.toFixed(2) + "s";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-remove";
+      btn.textContent = "移除";
+      btn.setAttribute("aria-label", "移除伴奏 " + item.name);
+      btn.addEventListener("click", () => removeAccomp(item.id));
+      li.appendChild(name);
+      li.appendChild(meta);
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function removeAccomp(id) {
+    state.accomp = state.accomp.filter((x) => x.id !== id);
+    renderAccompList();
+    if (state.buffer) {
+      buildPeaks();
+      draw();
+      scheduleRender();
+      setStatus(
+        state.accomp.length
+          ? "已更新伴奏 · 共 " + state.accomp.length + " 条，将合并进母带"
+          : "已清空伴奏 · 不合并，按原曲母带",
+        false
+      );
+    } else {
+      setStatus(
+        state.accomp.length ? "已添加伴奏 " + state.accomp.length + " 条（先载入主轨再合并）" : "拖入曲目。流媒体目标为 -14 LUFS。",
+        false
+      );
+    }
+  }
+
+  async function addAccompFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    const ctx = ensureCtx();
+    let ok = 0;
+    for (const file of files) {
+      try {
+        const arr = await file.arrayBuffer();
+        const buffer = await ctx.decodeAudioData(arr.slice(0));
+        state.accompSeq += 1;
+        state.accomp.push({
+          id: state.accompSeq,
+          name: file.name || ("伴奏_" + state.accompSeq),
+          buffer: buffer
+        });
+        ok += 1;
+      } catch (_) {
+        setStatus("有伴奏无法解码，已跳过：" + (file && file.name ? file.name : "未知文件"), true);
+      }
+    }
+    renderAccompList();
+    if (!ok) return;
+    if (state.buffer) {
+      buildPeaks();
+      draw();
+      scheduleRender();
+      setStatus("已加入伴奏 " + ok + " 条 · 共 " + state.accomp.length + " 条，播放与导出都会合并", false);
+    } else {
+      setStatus("已加入伴奏 " + ok + " 条 · 共 " + state.accomp.length + " 条（请再载入主轨）", false);
+    }
+  }
+
+  /** Mix main + accompaniments from t=0. Length = longest. Peak-normalize if sum > 1. */
+  function mixSourceChannels() {
+    const dsp = DSP();
+    if (!state.buffer) return null;
+    const main = dsp.stereoChannels(state.buffer);
+    if (!state.accomp.length) return main;
+
+    const sr = main.sr;
+    const parts = [{ L: main.L, R: main.R, len: main.L.length }];
+    for (const item of state.accomp) {
+      const ch = dsp.stereoChannels(item.buffer);
+      let L = ch.L;
+      let R = ch.R;
+      if (Math.abs(ch.sr - sr) >= 1) {
+        const n = Math.max(1, Math.round(L.length * sr / ch.sr));
+        L = dsp.resampleLinear(L, n);
+        R = dsp.resampleLinear(R, n);
+      }
+      parts.push({ L: L, R: R, len: L.length });
+    }
+    const n = parts.reduce((m, p) => Math.max(m, p.len), 0);
+    const L = new Float32Array(n);
+    const R = new Float32Array(n);
+    for (const p of parts) {
+      for (let i = 0; i < p.len; i++) {
+        L[i] += p.L[i];
+        R[i] += p.R[i];
+      }
+    }
+    let peak = 0;
+    for (let i = 0; i < n; i++) {
+      const a = L[i] < 0 ? -L[i] : L[i];
+      const b = R[i] < 0 ? -R[i] : R[i];
+      if (a > peak) peak = a;
+      if (b > peak) peak = b;
+    }
+    if (peak > 1) {
+      const g = 1 / peak;
+      for (let i = 0; i < n; i++) {
+        L[i] *= g;
+        R[i] *= g;
+      }
+    }
+    return { L: L, R: R, sr: sr };
   }
 
   function processArrays(L0, R0, sr, p) {
@@ -4176,7 +4363,8 @@ header.top .tag {
   async function renderProcessed() {
     if (!state.buffer) return null;
     const token = ++state.token;
-    const ch = DSP().stereoChannels(state.buffer);
+    const ch = mixSourceChannels();
+    if (!ch) return null;
     const rep = processArrays(ch.L, ch.R, ch.sr, state.params);
     if (token !== state.token) return null;
     const ctx = ensureCtx();
@@ -4273,7 +4461,8 @@ header.top .tag {
 
   function buildPeaks() {
     if (!state.buffer) { state.peaks = null; return; }
-    const ch = state.buffer.getChannelData(0);
+    const mixed = mixSourceChannels();
+    const ch = mixed ? mixed.L : state.buffer.getChannelData(0);
     const n = 900;
     const block = Math.max(1, Math.floor(ch.length / n));
     const peaks = new Float32Array(n);
@@ -4346,7 +4535,8 @@ header.top .tag {
     syncControls();
     await renderProcessed();
     if (!state.report) return;
-    setStatus(state.fileName + " · 目标 " + state.params.targetLufs.toFixed(0) + " LUFS · 测得 " + state.report.lufs.toFixed(1) + " LUFS", false);
+    const mixNote = state.accomp.length ? (" · 已合并伴奏 " + state.accomp.length + " 条") : "";
+    setStatus(state.fileName + " · 目标 " + state.params.targetLufs.toFixed(0) + " LUFS · 测得 " + state.report.lufs.toFixed(1) + " LUFS" + mixNote, false);
   }
 
   async function loadFile(file) {
@@ -4378,7 +4568,8 @@ header.top .tag {
       const name = state.fileName + "_mastered.wav";
       await saveOrShare(blob, name, "mDownload");
       const db = 20 * Math.log10(rep.peak + 1e-12);
-      setStatus("已导出 " + name + " · " + rep.lufs.toFixed(1) + " LUFS · 峰值 " + db.toFixed(2) + " dBFS", false);
+      const mixNote = state.accomp.length ? (" · 已合并伴奏 " + state.accomp.length + " 条") : " · 未合并伴奏";
+      setStatus("已导出 " + name + " · " + rep.lufs.toFixed(1) + " LUFS · 峰值 " + db.toFixed(2) + " dBFS" + mixNote, false);
     } catch (err) {
       setStatus("渲染失败：" + (err && err.message ? err.message : err), true);
     } finally {
@@ -4438,6 +4629,26 @@ header.top .tag {
       input.value = "";
       if (f) loadFile(f);
     });
+    const aDrop = $("mAccompDrop");
+    const aInput = $("mAccompFile");
+    if (aDrop && aInput) {
+      ["dragenter", "dragover"].forEach((ev) => aDrop.addEventListener(ev, (e) => { e.preventDefault(); aDrop.classList.add("drag"); }));
+      ["dragleave", "drop"].forEach((ev) => aDrop.addEventListener(ev, (e) => { e.preventDefault(); aDrop.classList.remove("drag"); }));
+      aDrop.addEventListener("drop", (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length) addAccompFiles(files);
+      });
+      aDrop.addEventListener("click", () => aInput.click());
+      aDrop.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); aInput.click(); }
+      });
+      aInput.addEventListener("change", () => {
+        const files = Array.from(aInput.files || []);
+        aInput.value = "";
+        if (files.length) addAccompFiles(files);
+      });
+    }
+    renderAccompList();
     $("mPlay").addEventListener("click", () => { ensureCtx(); toggle(); });
     $("mLoop").addEventListener("click", () => {
       state.loop = !state.loop;
@@ -4493,6 +4704,9 @@ header.top .tag {
     loadFile: loadFile,
     loadBuffer: adoptBuffer,
     renderWav: exportWav,
+    addAccompFiles: addAccompFiles,
+    removeAccomp: removeAccomp,
+    mixSourceChannels: mixSourceChannels,
     setPreset: setPreset,
     setParam(key, value) {
       if (key === "hum") state.params.hum = !!value;
